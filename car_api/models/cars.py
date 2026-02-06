@@ -10,7 +10,7 @@ from car_api.models.base import Base
 if TYPE_CHECKING:
     from car_api.models import User
 
-class _FuelType(str, Enum):
+class FuelType(str, Enum):
     GASOLINE = "gasoline"
     DIESEL = "diesel"
     ETANOL = "ethanol"
@@ -18,7 +18,7 @@ class _FuelType(str, Enum):
     ELECTRIC = "electric"
     HYBRID = "hybrid"
 
-class _TransmissionType(str, Enum):
+class TransmissionType(str, Enum):
     AUTOMATIC = "automatic"
     MANUAL = "manual"
     SEMI_AUTOMATIC = "semi-automatic"
@@ -33,8 +33,8 @@ class Car(Base):
     model_year: Mapped[int] = mapped_column(Integer)
     color: Mapped[str] = mapped_column(String(30))
     plate: Mapped[str] = mapped_column(String(20), unique=True, index=True)
-    fuel_type: Mapped[_FuelType] = mapped_column(String(20))
-    transmission: Mapped[_TransmissionType] = mapped_column(String(20))
+    fuel_type: Mapped[FuelType] = mapped_column(String(20))
+    transmission: Mapped[TransmissionType] = mapped_column(String(20))
     price: Mapped[Decimal] = mapped_column(Numeric(10, 2))
     description: Mapped[Optional[str]] = mapped_column(Text, default=None)
     is_available: Mapped[bool] = mapped_column(default=True)
