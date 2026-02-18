@@ -1,8 +1,9 @@
+from datetime import datetime
 from decimal import Decimal
 from enum import Enum
 from typing import TYPE_CHECKING, List, Optional
-from datetime import datetime
-from sqlalchemy import ForeignKey, String, Text, Integer, Numeric, func
+
+from sqlalchemy import ForeignKey, Integer, Numeric, String, Text, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from car_api.models.base import Base
@@ -10,22 +11,25 @@ from car_api.models.base import Base
 if TYPE_CHECKING:
     from car_api.models import User
 
+
 class FuelType(str, Enum):
-    GASOLINE = "gasoline"
-    DIESEL = "diesel"
-    ETANOL = "ethanol"
-    FLEX = "flex"
-    ELECTRIC = "electric"
-    HYBRID = "hybrid"
+    GASOLINE = 'gasoline'
+    DIESEL = 'diesel'
+    ETANOL = 'ethanol'
+    FLEX = 'flex'
+    ELECTRIC = 'electric'
+    HYBRID = 'hybrid'
+
 
 class TransmissionType(str, Enum):
-    AUTOMATIC = "automatic"
-    MANUAL = "manual"
-    SEMI_AUTOMATIC = "semi-automatic"
-    CVT = "cvt"
+    AUTOMATIC = 'automatic'
+    MANUAL = 'manual'
+    SEMI_AUTOMATIC = 'semi-automatic'
+    CVT = 'cvt'
+
 
 class Car(Base):
-    __tablename__ = "cars"
+    __tablename__ = 'cars'
 
     id: Mapped[int] = mapped_column(primary_key=True)
     model: Mapped[str] = mapped_column(String(100))
@@ -38,22 +42,27 @@ class Car(Base):
     price: Mapped[Decimal] = mapped_column(Numeric(10, 2))
     description: Mapped[Optional[str]] = mapped_column(Text, default=None)
     is_available: Mapped[bool] = mapped_column(default=True)
-    brand_id: Mapped[int] = mapped_column(ForeignKey("brands.id"))
-    owner_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
-    updated_at: Mapped[datetime] = mapped_column(onupdate=func.now(), server_default=func.now())
+    brand_id: Mapped[int] = mapped_column(ForeignKey('brands.id'))
+    owner_id: Mapped[int] = mapped_column(ForeignKey('users.id'))
+    updated_at: Mapped[datetime] = mapped_column(
+        onupdate=func.now(), server_default=func.now()
+    )
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
 
-    brand: Mapped["Brand"] = relationship("Brand", back_populates="cars")
-    owner: Mapped["User"] = relationship("User", back_populates="cars")
+    brand: Mapped['Brand'] = relationship('Brand', back_populates='cars')
+    owner: Mapped['User'] = relationship('User', back_populates='cars')
+
 
 class Brand(Base):
-    __tablename__ = "brands"
+    __tablename__ = 'brands'
 
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(50), unique=True)
     is_active: Mapped[bool] = mapped_column(default=True)
     description: Mapped[Optional[str]] = mapped_column(Text, default=None)
-    updated_at: Mapped[datetime] = mapped_column(onupdate=func.now(), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(
+        onupdate=func.now(), server_default=func.now()
+    )
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
 
-    cars: Mapped[List[Car]] = relationship("Car", back_populates="brand")
+    cars: Mapped[List[Car]] = relationship('Car', back_populates='brand')

@@ -1,6 +1,8 @@
-from typing import Optional, List
-from pydantic import BaseModel, ConfigDict, field_validator
 from datetime import datetime
+from typing import List, Optional
+
+from pydantic import BaseModel, ConfigDict, field_validator
+
 
 class BrandSchema(BaseModel):
     name: str
@@ -12,6 +14,7 @@ class BrandSchema(BaseModel):
         if len(v.strip()) < 2:
             raise ValueError('Nome da marca deve ter pelo menos 2 caracteres')
         return v.strip()
+
 
 class BrandPublicSchema(BaseModel):
     model_config = ConfigDict(from_attributes=True)
@@ -28,12 +31,13 @@ class BrandUpdateSchema(BaseModel):
     name: Optional[str] = None
     is_active: Optional[bool] = True
     description: Optional[str] = None
-    
+
     @field_validator('name')
     def name_min_length(cls, v):
         if v is not None and len(v.strip()) < 2:
             raise ValueError('Nome da marca deve ter pelo menos 2 caracteres')
         return v.strip() if v is not None else v
+
 
 class BrandListPublicSchema(BaseModel):
     brands: List[BrandPublicSchema]

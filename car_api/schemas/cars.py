@@ -1,7 +1,9 @@
-from typing import Optional, List
-from pydantic import BaseModel, ConfigDict, field_validator
 from datetime import datetime
 from decimal import Decimal
+from typing import List, Optional
+
+from pydantic import BaseModel, ConfigDict, field_validator
+
 from car_api.models.cars import FuelType, TransmissionType
 from car_api.schemas.brands import BrandPublicSchema
 from car_api.schemas.users import UserPublicSchema
@@ -52,6 +54,7 @@ class CarSchema(BaseModel):
             raise ValueError('Preço deve ser maior que zero')
         return v
 
+
 class CarPublicSchema(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -72,6 +75,7 @@ class CarPublicSchema(BaseModel):
     updated_at: Optional[datetime]
     brand: BrandPublicSchema
     owner: UserPublicSchema
+
 
 class CarUpdateSchema(BaseModel):
     model: Optional[str] = None
@@ -119,6 +123,7 @@ class CarUpdateSchema(BaseModel):
         if v is not None and v <= 0:
             raise ValueError('Preço deve ser maior que zero')
         return v
+
 
 class CarListPublicSchema(BaseModel):
     cars: List[CarPublicSchema]

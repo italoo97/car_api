@@ -1,0 +1,45 @@
+site_name: Car API 
+site_description: API para gerenciamento de carros e marcas
+authors:
+  - name: Italo
+    email: italohugodf39@gmail.com
+theme:
+  name: material
+  palette:
+    primary: 'indigo'
+    accent: 'indigo'
+  fonts:
+    text: Roboto
+
+
+plugins:
+  - search
+
+markdown_extensions:
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+
+nav:
+  - 🏠 Home: index.md
+  - 📖 Overview: overview.md
+  - 📋 Prerequisites: prerequisites.md
+  - ⬇️ Installation: installation.md
+  - ⚙️ Configuration: configuration.md
+  - 📏 Guidelines: guidelines.md
+  - 📁 Project Structure: project_structure.md
+  - 🔌 API Endpoints: api_endpoints.md
+  - 🗄️ System Modeling:
+    - Data Models (ERD): system_modeling.md#data-models-erd
+    - System Architecture: system_modeling.md#system-architecture
+    - Authentication Flow: system_modeling.md#authentication-flow
+    - Car CRUD Flow: system_modeling.md#car-crud-flow
+    - Security Flow: system_modeling.md#security-flow
+  - 🔐 Authentication & Security: authentication_security.md
+  - 💻 Development: development.md
+  - 🧪 Testing: testing.md
+  - 🚀 Deploy: deploy.md
+  - 🤝 Contributing: contributing.md
+  - 📝 Release Notes: release_notes.md
+
